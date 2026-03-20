@@ -14,7 +14,7 @@ export class Navbar {
   contactModal = inject(ContactModalService);
 
   links = [
-    { cmd: 'about', href: 'about' },
+    { cmd: 'about', href: 'hero' },
     { cmd: 'projects', href: 'projects' },
     { cmd: 'skills', href: 'experience' },
     { cmd: 'mobility', href: 'mobilite' },
