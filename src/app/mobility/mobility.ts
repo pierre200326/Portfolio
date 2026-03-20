@@ -148,5 +148,4 @@ export class Mobility implements AfterViewInit {
       size: '2.7 MB',
     },
   ];
-
 }
