@@ -1,0 +1,218 @@
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 0;
+    transition: background 0.3s, border-color 0.3s;
+    border-bottom: 1px solid transparent;
+}
+
+nav.scrolled {
+    background: rgba(7, 8, 13, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom-color: var(--border);
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 2rem;
+    height: 56px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ── LOGO ── */
+.logo {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.02em;
+    margin-right: auto;
+    white-space: nowrap;
+}
+
+.prompt {
+    color: var(--accent);
+}
+
+.blink {
+    color: var(--accent);
+    animation: blink 1s step-end infinite;
+    font-size: 0.8rem;
+}
+
+/* ── LINKS ── */
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+}
+
+.nav-links li a {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 20px;
+    height: 56px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border-right: 1px solid transparent;
+    border-left: 1px solid transparent;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+
+.nav-links li a:hover {
+    color: var(--accent);
+    background: var(--accent-dim);
+    border-color: var(--border-accent);
+}
+
+.cmd-prefix {
+    color: var(--accent);
+    opacity: 0.6;
+    font-size: 0.7rem;
+}
+
+/* ── STATUS PILL ── */
+.status-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 16px;
+    height: 56px;
+    border-left: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.18em;
+    white-space: nowrap;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ── CTA ── */
+.cta-desktop {
+    margin: 0 16px;
+    font-size: 0.75rem;
+    padding: 0.5rem 1.1rem;
+}
+
+.nav-cta-mobile {
+    display: none;
+}
+
+/* ── HAMBURGER ── */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    margin-left: 12px;
+}
+
+.hamburger span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--muted);
+    border-radius: 1px;
+    transition: all 0.25s;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+    background: var(--accent);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+    background: var(--accent);
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        top: 56px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 0;
+        padding: 2rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+        border-top: 1px solid var(--border);
+        z-index: 99;
+    }
+
+    .nav-links.open {
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    .nav-links li a {
+        height: auto;
+        padding: 1rem 0;
+        font-size: 1rem;
+        border: none;
+        width: 100%;
+    }
+
+    .nav-links li a:hover {
+        border: none;
+        background: transparent;
+        padding-left: 8px;
+    }
+
+    .nav-cta-mobile {
+        display: block;
+        margin-top: 2rem;
+    }
+
+    .cta-desktop {
+        display: none;
+    }
+
+    .status-pill {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-cta-mobile .btn-primary {
+        color: var(--bg) !important;
+    }
+
+}

@@ -1,0 +1,163 @@
+<section id="mobility" class="section mobility">
+    <div class="grid-bg"></div>
+
+    <div class="container">
+
+        <div class="mobility-intro">
+            <div class="intro-terminal">
+
+                <div class="intro-titlebar">
+                    <div class="dots">
+                        <span class="td td-r"></span>
+                        <span class="td td-y"></span>
+                        <span class="td td-g"></span>
+                    </div>
+                    <span class="intro-title">README.md — mobilité</span>
+                    <div style="width:60px"></div>
+                </div>
+
+                <div class="intro-body">
+                    <p>
+                        <span class="t-muted"># </span>
+                        <span class="t-green">Mobilité Erasmus+ · Lituanie</span>
+                    </p>
+                    <br>
+                    <p>
+                        <span class="t-muted">## </span>
+                        <span class="t-white">Vilnius Gediminas Technical University</span>
+                    </p>
+                    <br>
+                    <p class="t-dim">
+                        De janvier 2025 à juin 2025, j'ai effectué un semestre
+                        d'échange à la faculté Vilnus TECH en Lituanie. Une expérience
+                        enrichissante tant sur le plan académique que humain — nouvelles
+                        technologies, nouvelle culture mais surtout beaucoup de nouvelle rencontre.
+                        J'ai notament aussi eu la chance de pouvoir visiter Varsovie, la capitale de la Pologne pendant
+                        un week-end étant
+                        donnée que les deux pays sont assez proches.
+                    </p>
+                    <br>
+                    <div class="intro-stats">
+                        <div class="stat-item">
+                            <span class="stat-val t-green">6</span>
+                            <span class="stat-key t-muted">mois</span>
+                        </div>
+                        <span class="stat-sep t-muted">·</span>
+                        <div class="stat-item">
+                            <span class="stat-val t-green">2</span>
+                            <span class="stat-key t-muted">pays</span>
+                        </div>
+                        <span class="stat-sep t-muted">·</span>
+                        <div class="stat-item">
+                            <span class="stat-val t-green">Vilnius Tech</span>
+                        </div>
+                        <span class="stat-sep t-muted">·</span>
+                    </div>
+                    <br>
+                    <p>
+                        <span class="t-muted">$ </span>
+                        <span class="t-green">cd </span>
+                        <span class="t-white">./photos</span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="section-header">
+            <div class="prompt-line">
+                <span class="arrow">›</span>
+                <span>portfolio.dev</span>
+                <span class="sep">~</span>
+                <span class="cmd">ls ./mobility/lithuania/</span>
+            </div>
+            <h2 class="section-title">Mobilité <em>Lituanie</em></h2>
+            <p class="section-sub">
+                <span class="t-muted">// </span>
+                Vilnius · 2025 ·
+                <span class="t-green">{{ photos.length }} fichiers</span>
+            </p>
+        </div>
+
+        <!-- Galerie -->
+        <div class="gallery">
+            @for (photo of photos; track photo.id; let i = $index) {
+            <div class="terminal-photo" #photoCard [style.--delay]="i * 80 + 'ms'" (click)="toggle(photo)">
+
+                <!-- Titlebar -->
+                <div class="photo-titlebar">
+                    <div class="dots">
+                        <span class="td td-r"></span>
+                        <span class="td td-y"></span>
+                        <span class="td td-g"></span>
+                    </div>
+                    <span class="photo-title">{{ photo.filename }}</span>
+                    <span class="photo-size t-muted">{{ photo.size }}</span>
+                </div>
+
+                <!-- Image -->
+                <div class="photo-body">
+                    <div class="photo-wrap">
+                        <img [src]="photo.src" [alt]="photo.filename" loading="lazy" />
+                        <!-- Overlay scanline sur l'image -->
+                        <div class="img-scan"></div>
+                    </div>
+
+                    <!-- Metadata bar -->
+                    <div class="photo-meta">
+                        <span class="t-muted">~/mobility/lithuania/</span>
+                        <span class="t-green">{{ photo.filename }}</span>
+                        <span class="t-muted"> · {{ photo.date }}</span>
+                    </div>
+                </div>
+
+            </div>
+            }
+        </div>
+
+        <!-- ══ POLOGNE ══ -->
+        <div class="section-header" style="margin-top: 5rem">
+            <div class="prompt-line">
+                <span class="arrow">›</span>
+                <span>portfolio.dev</span>
+                <span class="sep">~</span>
+                <span class="cmd">ls ./mobility/poland/</span>
+            </div>
+            <h2 class="section-title">Weekend <em>Pologne</em></h2>
+            <p class="section-sub">
+                <span class="t-muted">// </span>
+                Cracovie · 2023 ·
+                <span class="t-green">{{ photosPoland.length }} fichiers</span>
+            </p>
+        </div>
+
+        <div class="gallery">
+            @for (photo of photosPoland; track photo.id; let i = $index) {
+            <div class="terminal-photo" #photoCard [style.--delay]="i * 80 + 'ms'" (click)="togglePoland(photo)">
+                <div class="photo-titlebar">
+                    <div class="dots">
+                        <span class="td td-r"></span>
+                        <span class="td td-y"></span>
+                        <span class="td td-g"></span>
+                    </div>
+                    <span class="photo-title">{{ photo.filename }}</span>
+                    <span class="photo-size t-muted">{{ photo.size }}</span>
+                </div>
+
+                <div class="photo-body">
+                    <div class="photo-wrap">
+                        <img [src]="photo.src" [alt]="photo.filename" loading="lazy" />
+                    </div>
+                    <div class="photo-meta">
+                        <span class="t-muted">~/mobility/poland/</span>
+                        <span class="t-green">{{ photo.filename }}</span>
+                        <span class="t-muted"> · {{ photo.date }}</span>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+
+    </div>
+</section>

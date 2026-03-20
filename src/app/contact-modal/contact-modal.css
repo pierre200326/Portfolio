@@ -1,0 +1,257 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+.box {
+    width: 520px;
+    max-width: 95vw;
+    background: #0e1018;
+    border: 1px solid rgba(0, 200, 83, 0.3);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow:
+        0 0 0 1px rgba(0, 200, 83, 0.05),
+        0 0 60px rgba(0, 200, 83, 0.08),
+        0 32px 80px rgba(0, 0, 0, 0.8);
+    animation: slideUp 0.25s ease both;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Titlebar */
+.titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #555a6e;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+}
+
+.td {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: 700;
+    color: transparent;
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.td-r {
+    background: #ff5f57;
+}
+
+.td-r:hover {
+    color: #7a0000;
+}
+
+.td-y {
+    background: #febc2e;
+    cursor: default;
+}
+
+.td-g {
+    background: #28c840;
+    cursor: default;
+}
+
+/* Body */
+.body {
+    padding: 20px 24px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.9;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.prompt-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Info block */
+.info-block {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    font-size: 14px;
+}
+
+.info-key {
+    min-width: 120px;
+}
+
+/* Divider */
+.divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.05);
+    margin: 2px 0;
+}
+
+/* Links */
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.link-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+
+    &:hover {
+        border-color: rgba(0, 200, 83, 0.3);
+        background: rgba(0, 200, 83, 0.05);
+
+        .link-arrow {
+            color: #00c853;
+            transform: translateX(3px);
+        }
+    }
+}
+
+.link-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.mail {
+    background: rgba(0, 200, 83, 0.12);
+    color: #00c853;
+}
+
+.linkedin {
+    background: rgba(10, 102, 194, 0.15);
+    color: #0a66c2;
+}
+
+.github {
+    background: rgba(255, 255, 255, 0.07);
+    color: #f0f0f0;
+}
+
+.link-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.link-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #f0f0f0;
+    letter-spacing: 0.05em;
+}
+
+.link-value {
+    font-size: 10px;
+    color: #555a6e;
+    letter-spacing: 0.03em;
+}
+
+.link-arrow {
+    color: #555a6e;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+/* Terminal colors */
+.muted {
+    color: #555a6e;
+}
+
+.green {
+    color: #00c853;
+}
+
+.white {
+    color: #f2f2f2;
+}
+
+.cursor {
+    color: #00c853;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: 0
+    }
+}

@@ -1,0 +1,109 @@
+<section id="experience" class="section experience">
+    <div class="grid-bg"></div>
+
+    <div class="container">
+
+        <!-- ══ SKILLS ══ -->
+        <div class="section-header">
+            <div class="prompt-line">
+                <span class="arrow">›</span>
+                <span>portfolio.dev</span>
+                <span class="sep">~</span>
+                <span class="cmd">cat skills.json</span>
+            </div>
+            <h2 class="section-title">Mes <em>compétences</em></h2>
+        </div>
+
+        <div class="skills-terminal" #skillsBlock>
+            <div class="term-titlebar">
+                <div class="term-dots">
+                    <span class="td td-r"></span>
+                    <span class="td td-y"></span>
+                    <span class="td td-g"></span>
+                </div>
+                <span class="term-title">skills.json — lecture seule</span>
+                <div style="width:60px"></div>
+            </div>
+
+            <div class="term-body">
+                @for (cat of skills; track cat.category; let ci = $index) {
+                <div class="skill-block" [style.--delay]="ci * 80 + 'ms'">
+
+                    <div class="skill-cat">
+                        <span class="t-muted">$ </span>
+                        <span class="t-green">ls</span>
+                        <span class="t-muted"> ./skills/</span>
+                        <span class="t-accent">{{ cat.category }}/</span>
+                    </div>
+
+                    <div class="skill-list">
+                        @for (skill of cat.items; track skill.name) {
+                        <span class="skill-tag">{{ skill.name }}</span>
+                        }
+                    </div>
+
+                </div>
+                }
+            </div>
+
+        </div>
+
+        <!-- ══ EXPÉRIENCES ══ -->
+        <div class="section-header" style="margin-top: 5rem">
+            <div class="prompt-line">
+                <span class="arrow">›</span>
+                <span>portfolio.dev</span>
+                <span class="sep">~</span>
+                <span class="cmd">cat experience.log</span>
+            </div>
+            <h2 class="section-title">Mes <em>expériences</em></h2>
+        </div>
+
+        <div class="exp-log" #expBlock>
+            @for (exp of experiences; track exp.id; let i = $index) {
+            <div class="log-entry" #expCard [style.--delay]="i * 150 + 'ms'">
+
+                <div class="log-header">
+                    <span class="log-id t-muted">[{{ exp.id }}]</span>
+                    <span class="log-date t-green">{{ exp.period }}</span>
+                    <span class="log-status" [class]="exp.current ? 'status-active' : 'status-done'">
+                        {{ exp.current ? '● ACTUEL' : '○ TERMINÉ' }}
+                    </span>
+                </div>
+
+                <div class="log-body">
+                    <div class="log-title-row">
+                        <span class="log-role">{{ exp.role }}</span>
+                        <span class="log-sep t-muted"> @ </span>
+                        <span class="log-company t-green">{{ exp.company }}</span>
+                    </div>
+
+                    <div class="log-location t-muted">
+                        <span>📍 {{ exp.location }}</span>
+                        <span class="log-type">{{ exp.type }}</span>
+                    </div>
+
+                    <p class="log-desc">{{ exp.description }}</p>
+
+                    <div class="log-tags">
+                        @for (tag of exp.tags; track tag) {
+                        <span class="tag">{{ tag }}</span>
+                        }
+                    </div>
+                </div>
+                <br>
+
+            </div>
+            }
+
+            <div class="log-prompt">
+                <span class="t-muted">[EOF] </span>
+                <span class="t-green">{{ experiences.length }} entrées</span>
+                <span class="t-muted"> · fin du fichier</span>
+                <span class="cursor">█</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>

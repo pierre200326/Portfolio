@@ -1,0 +1,49 @@
+<nav [class.scrolled]="scrolled()">
+    <div class="nav-inner">
+
+        <!-- Logo -->
+        <a class="logo" href="#">
+            <span class="prompt">~/</span>Pierre Nichèle<span class="blink">█</span>
+        </a>
+
+        <!-- Links -->
+        <ul class="nav-links" [class.open]="menuOpen()">
+            @for (link of links; track link.cmd) {
+            <li>
+                <a [href]="link.href" (click)="closeMenu()">
+                    <span class="cmd-prefix">--</span>{{ link.cmd }}
+                </a>
+            </li>
+            }
+            <li class="nav-cta-mobile">
+                <a href="mailto:contact@monsite.fr" class="btn btn-primary">
+                    ./contact
+                </a>
+            </li>
+        </ul>
+
+        <!-- desktop -->
+        <button class="btn btn-primary cta-desktop" (click)="contactModal.open()">
+            ./contact
+        </button>
+
+        <!-- mobile -->
+        <li class="nav-cta-mobile">
+            <button class="btn btn-primary cta-desktop" (click)="contactModal.open(); closeMenu()">
+                ./contact
+            </button>
+        </li>
+
+        <!-- Status indicator desktop -->
+        <div class="status-pill">
+            <span class="dot"></span>
+            <span>ONLINE</span>
+        </div>
+
+        <!-- Hamburger -->
+        <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+    </div>
+</nav>

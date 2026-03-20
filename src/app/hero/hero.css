@@ -1,0 +1,242 @@
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-top: 56px;
+}
+
+/* ── STATUSBAR ── */
+.statusbar {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    z-index: 2;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ── GUTTER ── */
+.gutter {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 44px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 5rem 0;
+}
+
+.ln {
+    font-size: 10px;
+    color: var(--muted);
+    opacity: 0.3;
+}
+
+/* ── CONTENT ── */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ── TERMINAL WINDOW ── */
+.terminal-window {
+    width: 100%;
+    max-width: 900px;
+    /* ← était 680px */
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.6),
+        0 0 60px rgba(0, 200, 83, 0.04);
+    animation: fadeUp 0.5s ease both;
+}
+
+/* ── TITLEBAR ── */
+.term-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--border);
+}
+
+.term-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.td {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.td-r {
+    background: #ff5f57;
+}
+
+.td-y {
+    background: #febc2e;
+}
+
+.td-g {
+    background: #28c840;
+}
+
+.term-title {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+}
+
+/* ── BODY ── */
+.term-body {
+    padding: 20px 24px 28px;
+    min-height: 420px;
+    /* ← était 360px */
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-x: auto;
+    /* ← pour que l'ASCII art ne déborde pas */
+}
+
+/* ── CLASSES INJECTÉES DYNAMIQUEMENT ── */
+:host ::ng-deep .line {
+    display: block;
+    min-height: 1.9em;
+}
+
+:host ::ng-deep .t-path {
+    color: #61afef;
+}
+
+:host ::ng-deep .t-branch {
+    color: #c678dd;
+}
+
+:host ::ng-deep .t-arrow {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+:host ::ng-deep .t-green {
+    color: var(--accent);
+}
+
+:host ::ng-deep .t-yellow {
+    color: #e5c07b;
+}
+
+:host ::ng-deep .t-muted {
+    color: var(--muted);
+}
+
+:host ::ng-deep .t-accent {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+:host ::ng-deep .t-dim {
+    color: var(--muted);
+    font-style: italic;
+}
+
+:host ::ng-deep .t-bold {
+    color: var(--text);
+    font-weight: 700;
+}
+
+:host ::ng-deep .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    margin-left: 1px;
+    animation: blink 1s step-end infinite;
+}
+
+:host ::ng-deep .line-pre {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre;
+    /* ← préserve tous les espaces */
+}
+
+/* ── ASCII ART RESPONSIVE ── */
+:host ::ng-deep .ing {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre;
+}
+
+@media (max-width: 900px) {
+    :host ::ng-deep .ing {
+        font-size: 8px;
+        line-height: 1.5;
+    }
+
+    .term-body {
+        overflow-x: hidden;
+    }
+}
+
+@media (max-width: 600px) {
+    :host ::ng-deep .line-pre {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .term-body {
+        font-size: 11px;
+        padding: 10px 8px 16px;
+    }
+
+    .term-title {
+        display: none;
+    }
+
+    .gutter {
+        display: none;
+    }
+}

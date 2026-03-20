@@ -1,0 +1,377 @@
+.experience {
+    position: relative;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+/* ── HEADER ── */
+.section-header {
+    margin-bottom: 2rem;
+}
+
+.prompt-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+}
+
+.arrow {
+    color: var(--accent);
+}
+
+.sep {
+    color: rgba(255, 255, 255, 0.1);
+}
+
+.cmd {
+    color: var(--text);
+}
+
+.section-title {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+
+    em {
+        font-style: normal;
+        color: var(--accent);
+    }
+}
+
+/* ══════════════════════════
+   SKILLS TERMINAL
+══════════════════════════ */
+.skills-terminal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0, 200, 83, 0.03);
+}
+
+.term-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--border);
+}
+
+.term-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.td {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.td-r {
+    background: #ff5f57;
+}
+
+.td-y {
+    background: #febc2e;
+}
+
+.td-g {
+    background: #28c840;
+}
+
+.term-title {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+}
+
+.term-body {
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0 3rem;
+}
+
+/* ── SKILL BLOCK ── */
+.skill-block {
+    padding: 0 0 1.5rem;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+        opacity 0.5s ease var(--delay, 0ms),
+        transform 0.5s ease var(--delay, 0ms);
+
+    &.visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.skill-cat {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+.skill-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+
+    &:hover .skill-name {
+        color: var(--accent);
+    }
+}
+
+.skill-name {
+    color: var(--text);
+    min-width: 110px;
+    transition: color 0.2s;
+}
+
+.skill-dots {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 1px;
+    border: 1px solid var(--muted);
+    transition: all 0.2s;
+
+    &.filled {
+        background: var(--accent);
+        border-color: var(--accent);
+        box-shadow: 0 0 4px var(--accent-glow);
+    }
+}
+
+.skill-level {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    min-width: 70px;
+    text-align: right;
+}
+
+.skill-sep {
+    height: 1px;
+    background: var(--border);
+    margin: 0.5rem 0 1.5rem;
+}
+
+.skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 16px;
+    margin-bottom: 8px;
+}
+
+.skill-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+    letter-spacing: 0.05em;
+
+    &::before {
+        content: '  ├─ ';
+        color: var(--muted);
+    }
+
+    &:last-child::before {
+        content: '  └─ ';
+        color: var(--muted);
+    }
+
+    &:hover {
+        color: var(--accent);
+    }
+}
+
+/* ══════════════════════════
+   EXPERIENCE LOG
+══════════════════════════ */
+.exp-log {
+    display: flex;
+    flex-direction: column;
+}
+
+.log-entry {
+    opacity: 0;
+    transform: translateX(-16px);
+    transition:
+        opacity 0.5s ease var(--delay, 0ms),
+        transform 0.5s ease var(--delay, 0ms);
+
+    &.visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Header de log */
+.log-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.log-id {
+    letter-spacing: 0.05em;
+}
+
+.log-date {
+    letter-spacing: 0.08em;
+}
+
+.log-status {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    padding: 2px 8px;
+    border-radius: 2px;
+
+    &.status-active {
+        color: var(--accent);
+        background: var(--accent-dim);
+        border: 1px solid var(--border-accent);
+    }
+
+    &.status-done {
+        color: var(--muted);
+        border: 1px solid var(--border);
+    }
+}
+
+/* Body de log */
+.log-body {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:hover {
+        border-color: var(--border-accent);
+        box-shadow: 0 0 20px var(--accent-dim);
+    }
+}
+
+.log-title-row {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.log-role {
+    color: var(--text);
+}
+
+.log-sep {
+    font-family: var(--font-mono);
+}
+
+.log-company {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+}
+
+.log-location {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.log-type {
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    font-size: 10px;
+}
+
+.log-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.75;
+}
+
+.log-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* Connecteur vertical */
+.log-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 1px;
+    gap: 2px;
+    margin: 4px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+}
+
+/* Prompt final */
+.log-prompt {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    margin-top: 1rem;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+}
+
+.t-muted {
+    color: var(--muted);
+}
+
+.t-green {
+    color: var(--accent);
+}
+
+.cursor {
+    display: inline-block;
+    color: var(--accent);
+    animation: blink 1s step-end infinite;
+    margin-left: 4px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    .term-body {
+        grid-template-columns: 1fr;
+    }
+
+    .log-header {
+        flex-wrap: wrap;
+    }
+}

@@ -1,0 +1,125 @@
+<section id="projects" class="section projects">
+    <div class="grid-bg"></div>
+
+    <div class="container">
+
+        <div class="section-header">
+            <div class="prompt-line">
+                <span class="arrow">›</span>
+                <span>portfolio.dev</span>
+                <span class="sep">~</span>
+                <span class="cmd">ls ./projects</span>
+            </div>
+            <h2 class="section-title">Mes <em>projets</em></h2>
+            <p class="section-sub">
+                {{ projects.length }} répertoires trouvés · triés par date
+            </p>
+        </div>
+
+        <div class="featured-grid">
+            @for (p of featured; track p.slug; let i = $index) {
+            <article class="project-card featured" #projectCard [style.--delay]="i * 120 + 'ms'"
+                (click)="toggle(p.slug)">
+                <div class="card-top">
+                    <div class="card-meta">
+                        <span class="file-icon">▣</span>
+                        <span class="file-path">
+                            ~/projects/<span class="accent">{{ p.slug }}/</span>
+                        </span>
+                    </div>
+                    <div class="card-badges">
+                        <span class="badge badge-featured">★ featured</span>
+                        <span class="badge">{{ p.year }}</span>
+                    </div>
+                </div>
+
+                <h3 class="card-title">{{ p.title }}</h3>
+                <p class="card-desc">{{ p.description }}</p>
+
+                <div class="card-tags">
+                    @for (tag of p.tags; track tag) {
+                    <span class="tag">{{ tag }}</span>
+                    }
+                </div>
+
+                @if (openSlug === p.slug) {
+                <div class="card-detail">
+                    <div class="detail-line">
+                        <span class="t-muted">$ </span>
+                        <span class="t-green">cat </span>
+                        <span class="t-white">README.md</span>
+                    </div>
+                    <p class="detail-text">{{ p.details }}</p>
+                    <div class="detail-links">
+                        @if (p.repo) {
+                        <a [href]="p.repo" target="_blank" class="btn btn-primary btn-sm">
+                            ⎇ Repo
+                        </a>
+                        }
+                        @if (p.live) {
+                        <a [href]="p.live" target="_blank" class="btn btn-primary btn-sm">
+                            ▶ Live
+                        </a>
+                        }
+                    </div>
+                </div>
+                }
+
+                <div class="card-footer">
+                    <span class="expand-hint">
+                        {{ openSlug === p.slug ? '▲ réduire' : '▼ voir détails' }}
+                    </span>
+                </div>
+            </article>
+            }
+        </div>
+
+        <div class="other-header prompt-line" style="margin: 3rem 0 1.5rem">
+            <span class="arrow">›</span>
+            <span class="cmd">ls ./projects --others</span>
+        </div>
+
+        <div class="others-grid">
+            @for (p of others; track p.slug; let i = $index) {
+            <article class="project-card small" #projectCard [style.--delay]="(featured.length + i) * 120 + 'ms'"
+                (click)="toggle(p.slug)">
+                <div class="card-top">
+                    <span class="file-icon t-muted">▢</span>
+                    <span class="file-path">{{ p.slug }}/</span>
+                    <span class="badge" style="margin-left:auto">{{ p.year }}</span>
+                </div>
+
+                <h3 class="card-title sm">{{ p.title }}</h3>
+                <p class="card-desc sm">{{ p.description }}</p>
+
+                <div class="card-tags">
+                    @for (tag of p.tags; track tag) {
+                    <span class="tag">{{ tag }}</span>
+                    }
+                </div>
+
+                @if (openSlug === p.slug) {
+                <div class="card-detail">
+                    <p class="detail-text">{{ p.details }}</p>
+                    <div class="detail-links">
+                        @if (p.repo) {
+                        <a [href]="p.repo" target="_blank" class="btn btn-primary btn-sm">⎇ Repo</a>
+                        }
+                        @if (p.live) {
+                        <a [href]="p.live" target="_blank" class="btn btn-primary btn-sm">▶ Live</a>
+                        }
+                    </div>
+                </div>
+                }
+
+                <div class="card-footer">
+                    <span class="expand-hint">
+                        {{ openSlug === p.slug ? '▲ réduire' : '▼ détails' }}
+                    </span>
+                </div>
+            </article>
+            }
+        </div>
+
+    </div>
+</section>

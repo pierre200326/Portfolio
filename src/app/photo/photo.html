@@ -1,0 +1,37 @@
+@if (modal.isOpen()) {
+<div class="overlay" (click)="onOverlay($event)">
+    <div class="terminal-window">
+
+        <!-- Titlebar -->
+        <div class="titlebar">
+            <span class="title">{{ modal.current()?.filename }}</span>
+            <div class="dots">
+                <span class="td td-g"></span>
+                <span class="td td-y"></span>
+                <span class="td td-r" (click)="modal.close()">✕</span>
+            </div>
+        </div>
+
+        <!-- Path bar -->
+        <div class="pathbar">
+            <span class="t-muted">$ </span>
+            <span class="t-green">open </span>
+            <span class="t-white">~/mobility/{{ modal.current()?.filename }}</span>
+        </div>
+
+        <!-- Image -->
+        <div class="img-wrap">
+            <img [src]="modal.current()?.src" [alt]="modal.current()?.filename" />
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <span class="t-muted">{{ modal.current()?.date }}</span>
+            <span class="t-muted"> · </span>
+            <span class="t-green">{{ modal.current()?.filename }}</span>
+            <span class="close-hint t-muted"> · ESC pour fermer</span>
+        </div>
+
+    </div>
+</div>
+}
