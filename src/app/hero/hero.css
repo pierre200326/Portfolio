@@ -212,7 +212,7 @@
 
 @media (max-width: 900px) {
     :host ::ng-deep .ing {
-        font-size: 8px;
+        font-size: 6px;
         line-height: 1.5;
     }
 
